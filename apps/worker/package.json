@@ -1,0 +1,21 @@
+{
+  "name": "@showrunner/worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "mkdir -p ../web/dist && wrangler dev --port 8787",
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke.mjs",
+    "deploy": "pnpm --dir ../web build && wrangler deploy"
+  },
+  "dependencies": {
+    "@showrunner/core": "workspace:*",
+    "@showrunner/example-sample-event": "workspace:*"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250101.0",
+    "wrangler": "^4.0.0",
+    "vitest": "^2.1.0"
+  }
+}
