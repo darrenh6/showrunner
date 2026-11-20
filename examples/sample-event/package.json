@@ -1,0 +1,13 @@
+{
+  "name": "@showrunner/example-sample-event",
+  "private": true,
+  "type": "module",
+  "main": "tournament.config.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@showrunner/core": "workspace:*"
+  }
+}
