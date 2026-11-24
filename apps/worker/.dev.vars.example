@@ -1,0 +1,22 @@
+# copy to .dev.vars for local dev. production values go in secrets (pnpm run secret NAME)
+
+# site password. without one the site refuses to serve
+SITE_PASSWORD=pick-a-password
+# or skip the password in dev:
+# SITE_GATE=off
+
+ADMIN_KEY=dev-admin-key
+SESSION_SECRET=any-long-random-string
+PUBLIC_URL=http://localhost:5173
+
+# dev shortcut: skip discord, click your own tile
+AUTH_PROVIDER=roster-pick
+# real discord sign-in (remove AUTH_PROVIDER above). register this callback in discord:
+#   http://localhost:5173/live/auth/discord/callback
+# DISCORD_CLIENT_ID=
+# DISCORD_CLIENT_SECRET=
+# optional: fetch every player's avatar (discord app > bot > reset token)
+# DISCORD_BOT_TOKEN=
+
+# site path, default /live. must match VITE_BASE at build
+# BASE_PATH=/live
