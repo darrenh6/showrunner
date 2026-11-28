@@ -1,0 +1,30 @@
+{
+  "name": "my-event",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-01-01",
+
+  // own domain: uncomment and swap example.com, so only these two paths reach the app
+  // "routes": [
+  //   { "pattern": "example.com/live", "zone_name": "example.com" },
+  //   { "pattern": "example.com/live/*", "zone_name": "example.com" }
+  // ],
+  // and turn off workers.dev:
+  // "workers_dev": false,
+
+  "assets": {
+    "directory": "../../apps/web/dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "single-page-application"
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "EVENT_ROOM", "class_name": "EventRoom" },
+      { "name": "LOGIN_LIMITER", "class_name": "LimiterRoom" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["EventRoom"] },
+    { "tag": "v2", "new_sqlite_classes": ["LimiterRoom"] }
+  ]
+}
